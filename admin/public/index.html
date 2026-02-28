@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PW Coupons Bot - Admin Panel</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Header */
+    header {
+      background: white;
+      padding: 20px;
+      border-bottom: 1px solid #e0e0e0;
+      margin-bottom: 20px;
+      border-radius: 4px;
+    }
+
+    header h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .header-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .logout-btn {
+      background: #f44336;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .logout-btn:hover {
+      background: #d32f2f;
+    }
+
+    /* Login Form */
+    .login-container {
+      max-width: 400px;
+      margin: 100px auto;
+      background: white;
+      padding: 40px;
+      border-radius: 4px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .login-container h2 {
+      margin-bottom: 30px;
+      text-align: center;
+      color: #333;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #2196F3;
+      box-shadow: 0 0 0 3px rgba(33,150,243,0.1);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary {
+      background: #2196F3;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1976D2;
+    }
+
+    .btn-secondary {
+      background: #f5f5f5;
+      color: #333;
+      border: 1px solid #ddd;
+    }
+
+    .btn-secondary:hover {
+      background: #eeeeee;
+    }
+
+    .error {
+      background: #ffebee;
+      color: #c62828;
+      padding: 12px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid #e0e0e0;
+      margin-bottom: 20px;
+      gap: 0;
+    }
+
+    .tab {
+      padding: 12px 20px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 14px;
+      color: #666;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+
+    .tab.active {
+      color: #2196F3;
+      border-bottom-color: #2196F3;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    table thead {
+      background: #f5f5f5;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    table th {
+      padding: 12px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 13px;
+      color: #333;
+    }
+
+    table td {
+      padding: 12px;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 13px;
+    }
+
+    table tbody tr:hover {
+      background: #fafafa;
+    }
+
+    /* Forms */
+    .form-container {
+      background: white;
+      padding: 20px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .form-row.full {
+      grid-template-columns: 1fr;
+    }
+
+    /* Actions */
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .action-btn {
+      padding: 6px 12px;
+      font-size: 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .action-btn.edit {
+      background: #2196F3;
+      color: white;
+    }
+
+    .action-btn.edit:hover {
+      background: #1976D2;
+    }
+
+    .action-btn.delete {
+      background: #f44336;
+      color: white;
+    }
+
+    .action-btn.delete:hover {
+      background: #d32f2f;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 4px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal h3 {
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 20px;
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .stat-card h3 {
+      color: #666;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .stat-card .value {
+      font-size: 32px;
+      font-weight: bold;
+      color: #2196F3;
+    }
+
+    /* Broadcast */
+    .broadcast-form {
+      background: white;
+      padding: 20px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+
+    .broadcast-form textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 14px;
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .broadcast-form textarea:focus {
+      outline: none;
+      border-color: #2196F3;
+      box-shadow: 0 0 0 3px rgba(33,150,243,0.1);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .status-badge.pending {
+      background: #fff3e0;
+      color: #e65100;
+    }
+
+    .status-badge.in_progress {
+      background: #e3f2fd;
+      color: #1565c0;
+    }
+
+    .status-badge.completed {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .status-badge.failed {
+      background: #ffebee;
+      color: #c62828;
+    }
+
+    @media (max-width: 768px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-content {
+        width: 95%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script type="module">
+    import React from 'https://esm.sh/react@18.2.0';
+    import ReactDOM from 'https://esm.sh/react-dom@18.2.0/client';
+
+    // Admin Panel App Component
+    const AdminPanel = () => {
+      const [authenticated, setAuthenticated] = React.useState(false);
+      const [admin, setAdmin] = React.useState(null);
+      const [activeTab, setActiveTab] = React.useState('dashboard');
+      const [username, setUsername] = React.useState('');
+      const [password, setPassword] = React.useState('');
+      const [error, setError] = React.useState('');
+      const [loading, setLoading] = React.useState(false);
+
+      // Data states
+      const [institutes, setInstitutes] = React.useState([]);
+      const [categories, setCategories] = React.useState([]);
+      const [coupons, setCoupons] = React.useState([]);
+      const [users, setUsers] = React.useState([]);
+      const [broadcasts, setBroadcasts] = React.useState([]);
+      const [stats, setStats] = React.useState(null);
+
+      // Form states
+      const [newInstitute, setNewInstitute] = React.useState({ name: '', emoji: '📚', sort_order: 0 });
+      const [newCategory, setNewCategory] = React.useState({ name: '', emoji: '📖', sort_order: 0, institute_id: '' });
+      const [newCoupon, setNewCoupon] = React.useState({ code: '', discount: '', sort_order: 0, category_id: '' });
+      const [broadcastMessage, setBroadcastMessage] = React.useState('');
+
+      // Check if already authenticated
+      React.useEffect(() => {
+        const checkAuth = async () => {
+          const token = localStorage.getItem('admin_token');
+          if (token) {
+            try {
+              const res = await fetch('/admin/auth/me', {
+                headers: { 'Authorization': `Bearer ${token}` }
+              });
+              if (res.ok) {
+                const data = await res.json();
+                setAdmin(data.admin);
+                setAuthenticated(true);
+                loadDashboardData();
+              } else {
+                localStorage.removeItem('admin_token');
+              }
+            } catch (err) {
+              console.error(err);
+            }
+          }
+        };
+        checkAuth();
+      }, []);
+
+      const handleLogin = async (e) => {
+        e.preventDefault();
+        setError('');
+        setLoading(true);
+
+        try {
+          const res = await fetch('/admin/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+          });
+
+          if (res.ok) {
+            const data = await res.json();
+            localStorage.setItem('admin_token', data.token);
+            setAdmin(data.admin);
+            setAuthenticated(true);
+            setUsername('');
+            setPassword('');
+            loadDashboardData();
+          } else {
+            const data = await res.json();
+            setError(data.error || 'Login failed');
+          }
+        } catch (err) {
+          setError('An error occurred');
+          console.error(err);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      const handleLogout = async () => {
+        const token = localStorage.getItem('admin_token');
+        await fetch('/admin/auth/logout', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        localStorage.removeItem('admin_token');
+        setAuthenticated(false);
+        setAdmin(null);
+      };
+
+      const loadDashboardData = async () => {
+        const token = localStorage.getItem('admin_token');
+        
+        try {
+          // Load institutes
+          const institutesRes = await fetch('/admin/institutes', {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          if (institutesRes.ok) {
+            const data = await institutesRes.json();
+            setInstitutes(data.institutes);
+          }
+
+          // Load stats
+          const statsRes = await fetch('/admin/users/stats', {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          if (statsRes.ok) {
+            const data = await statsRes.json();
+            setStats(data.stats);
+          }
+        } catch (err) {
+          console.error('Error loading dashboard data:', err);
+        }
+      };
+
+      if (!authenticated) {
+        return React.createElement('div', { className: 'login-container' },
+          React.createElement('h2', null, '🤖 PW Coupons Bot Admin'),
+          error && React.createElement('div', { className: 'error' }, error),
+          React.createElement('form', { onSubmit: handleLogin },
+            React.createElement('div', { className: 'form-group' },
+              React.createElement('label', null, 'Username'),
+              React.createElement('input', {
+                type: 'text',
+                value: username,
+                onChange: (e) => setUsername(e.target.value),
+                required: true
+              })
+            ),
+            React.createElement('div', { className: 'form-group' },
+              React.createElement('label', null, 'Password'),
+              React.createElement('input', {
+                type: 'password',
+                value: password,
+                onChange: (e) => setPassword(e.target.value),
+                required: true
+              })
+            ),
+            React.createElement('button', {
+              type: 'submit',
+              className: 'btn btn-primary',
+              disabled: loading
+            }, loading ? 'Logging in...' : 'Login')
+          )
+        );
+      }
+
+      return React.createElement('div', null,
+        React.createElement('header', null,
+          React.createElement('h1', null, '🤖 PW Coupons Bot Admin'),
+          React.createElement('div', { className: 'header-info' },
+            React.createElement('span', null, `Welcome, ${admin?.username}!`),
+            React.createElement('button', {
+              className: 'logout-btn',
+              onClick: handleLogout
+            }, 'Logout')
+          )
+        ),
+        React.createElement('div', { className: 'container' },
+          // Tabs
+          React.createElement('div', { className: 'tabs' },
+            React.createElement('button', {
+              className: `tab ${activeTab === 'dashboard' ? 'active' : ''}`,
+              onClick: () => setActiveTab('dashboard')
+            }, '📊 Dashboard'),
+            React.createElement('button', {
+              className: `tab ${activeTab === 'institutes' ? 'active' : ''}`,
+              onClick: () => setActiveTab('institutes')
+            }, '🏫 Institutes'),
+            React.createElement('button', {
+              className: `tab ${activeTab === 'broadcast' ? 'active' : ''}`,
+              onClick: () => setActiveTab('broadcast')
+            }, '📢 Broadcast')
+          ),
+
+          // Dashboard Tab
+          activeTab === 'dashboard' && React.createElement('div', { className: 'tab-content active' },
+            stats && React.createElement('div', { className: 'stats' },
+              React.createElement('div', { className: 'stat-card' },
+                React.createElement('h3', null, 'Total Users'),
+                React.createElement('div', { className: 'value' }, stats.totalUsers)
+              ),
+              React.createElement('div', { className: 'stat-card' },
+                React.createElement('h3', null, 'Active Users'),
+                React.createElement('div', { className: 'value' }, stats.activeUsers)
+              ),
+              React.createElement('div', { className: 'stat-card' },
+                React.createElement('h3', null, 'Inactive Users'),
+                React.createElement('div', { className: 'value' }, stats.inactiveUsers)
+              ),
+              React.createElement('div', { className: 'stat-card' },
+                React.createElement('h3', null, 'New (7d)'),
+                React.createElement('div', { className: 'value' }, stats.newUsersLast7Days)
+              )
+            )
+          ),
+
+          // Institutes Tab
+          activeTab === 'institutes' && React.createElement('div', { className: 'tab-content active' },
+            React.createElement('div', { className: 'form-container' },
+              React.createElement('h3', null, 'Add New Institute'),
+              React.createElement('div', { className: 'form-row' },
+                React.createElement('input', {
+                  type: 'text',
+                  placeholder: 'Institute Name',
+                  value: newInstitute.name,
+                  onChange: (e) => setNewInstitute({ ...newInstitute, name: e.target.value })
+                }),
+                React.createElement('input', {
+                  type: 'text',
+                  placeholder: 'Emoji',
+                  maxLength: '2',
+                  value: newInstitute.emoji,
+                  onChange: (e) => setNewInstitute({ ...newInstitute, emoji: e.target.value })
+                })
+              ),
+              React.createElement('button', { className: 'btn btn-primary' }, 'Add Institute')
+            ),
+            React.createElement('table', null,
+              React.createElement('thead', null,
+                React.createElement('tr', null,
+                  React.createElement('th', null, 'Name'),
+                  React.createElement('th', null, 'Emoji'),
+                  React.createElement('th', null, 'Active'),
+                  React.createElement('th', null, 'Actions')
+                )
+              ),
+              React.createElement('tbody', null,
+                institutes.map(institute =>
+                  React.createElement('tr', { key: institute.id },
+                    React.createElement('td', null, institute.name),
+                    React.createElement('td', null, institute.emoji),
+                    React.createElement('td', null, institute.active ? '✓' : '✗'),
+                    React.createElement('td', null,
+                      React.createElement('div', { className: 'actions' },
+                        React.createElement('button', { className: 'action-btn edit' }, 'Edit'),
+                        React.createElement('button', { className: 'action-btn delete' }, 'Delete')
+                      )
+                    )
+                  )
+                )
+              )
+            )
+          ),
+
+          // Broadcast Tab
+          activeTab === 'broadcast' && React.createElement('div', { className: 'tab-content active' },
+            React.createElement('div', { className: 'broadcast-form' },
+              React.createElement('h3', null, 'Send Broadcast'),
+              React.createElement('textarea', {
+                placeholder: 'Enter message to broadcast (supports HTML formatting)',
+                value: broadcastMessage,
+                onChange: (e) => setBroadcastMessage(e.target.value)
+              }),
+              React.createElement('div', { style: { marginTop: '20px' } },
+                React.createElement('button', { className: 'btn btn-primary' }, 'Send Broadcast')
+              )
+            )
+          )
+        )
+      );
+    };
+
+    // Render app
+    const root = ReactDOM.createRoot(document.getElementById('app'));
+    root.render(React.createElement(AdminPanel));
+  </script>
+</body>
+</html>
