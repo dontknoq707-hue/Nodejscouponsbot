@@ -1,0 +1,26 @@
+{
+  "name": "pw-coupons-bot",
+  "version": "1.0.0",
+  "description": "Telegram bot with admin panel for PW coupons",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "NODE_ENV=development node server.js",
+    "setup-db": "node scripts/setup-db.js"
+  },
+  "keywords": ["telegram", "bot", "coupons"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "node-telegram-bot-api": "^0.65.0",
+    "@supabase/supabase-js": "^2.38.0",
+    "dotenv": "^16.3.1",
+    "cors": "^2.8.5",
+    "cookie-parser": "^1.4.6",
+    "jsonwebtoken": "^9.1.0",
+    "bcryptjs": "^2.4.3"
+  },
+  "devDependencies": {}
+}
